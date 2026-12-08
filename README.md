@@ -29,7 +29,7 @@ a placeholder, so that your homepage does not look like everyone else's.
 
 ## Quick start
 
-Requires Node.js 20 or later.
+Requires Node.js 22 or later.
 
 ```sh
 npm install
