@@ -4,10 +4,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { cleanXhs } from './lib/sources.mjs';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 assert.equal(cleanXhs('a[完啦R]b'), 'ab', 'sticker codes are removed');
 assert.equal(cleanXhs('x #里斯本[话题]# #咖啡[话题]#'), 'x', 'topic tags are removed');
 assert.equal(cleanXhs('a  \n\n\n\nb'), 'a\n\nb', 'blank runs collapse');

@@ -123,6 +123,16 @@ It uses anonymous API calls (or a `GITHUB_TOKEN` without private-repo scope, onl
 limit), so private pull requests never appear. `featured_repos` lifts matching repositories to
 the top; `contribution_notes` can retitle or annotate single pull requests.
 
+Any other producer works if it writes this shape (the page reads nothing else, extra keys are ignored):
+
+```json
+{ "github": {
+    "observed_at": "2026-12-08T12:00:00Z",
+    "contributions": [{ "repository": "owner/name", "number": 1, "title": "…", "url": "https://…",
+                        "state": "open | merged | closed", "updated_at": "…", "merged_at": "… or null" }],
+    "repository_metadata": [{ "repository": "owner/name", "stars": 120 }] } }
+```
+
 ## Deploying
 
 `dist/` is plain static files for any web server. Recommended headers:

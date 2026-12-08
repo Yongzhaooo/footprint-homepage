@@ -101,7 +101,12 @@
 
 <dialog class="post-dialog" id="post-dialog" aria-labelledby="pd-title">
   <form method="dialog"><button class="pd-close" aria-label="Close">×</button></form>
-  <div class="pd-gallery" id="pd-gallery"></div>
+  <div class="pd-media" id="pd-media">
+    <div class="pd-gallery" id="pd-gallery"></div>
+    <button type="button" class="pd-nav pd-prev" id="pd-prev" data-i18n-label="post.prev">‹</button>
+    <button type="button" class="pd-nav pd-next" id="pd-next" data-i18n-label="post.next">›</button>
+    <p class="pd-count" id="pd-count" aria-hidden="true"></p>
+  </div>
   <div class="pd-body">
     <p class="pd-meta" id="pd-meta"></p>
     <h3 id="pd-title"></h3>

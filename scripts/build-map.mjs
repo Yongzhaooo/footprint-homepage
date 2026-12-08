@@ -10,10 +10,11 @@
 // pinned to one commit and cached in .cache/. A world-sized grid at step 0.25 takes several minutes.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { geoContains } from 'd3-geo';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { values: opt } = parseArgs({ options: { content: { type: 'string', default: path.join(ROOT, 'example') } } });
 const content = path.resolve(opt.content);
 const places = JSON.parse(fs.readFileSync(path.join(content, 'places.json'), 'utf8'));

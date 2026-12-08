@@ -17,10 +17,11 @@
 // Every __V__ in the output becomes a hash of the build, so browsers never mix old and new files.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { parseArgs } from 'node:util';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { values: opt } = parseArgs({ options: {
   content: { type: 'string', default: path.join(ROOT, 'example') },
   out: { type: 'string', default: path.join(ROOT, 'dist') },

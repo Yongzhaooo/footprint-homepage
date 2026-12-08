@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: {
   min: { type: 'string', default: '10' }, content: { type: 'string', default: path.join(ROOT, 'example') },
 } });

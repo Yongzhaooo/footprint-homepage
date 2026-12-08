@@ -12,11 +12,12 @@
 //   translations-en.json  { "<id>": { "title": "...", "text": "..." } }   (optional)
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { SOURCES } from './lib/sources.mjs';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { values: opt } = parseArgs({ options: {
   notes: { type: 'string' }, content: { type: 'string', default: path.join(ROOT, 'example') },
   source: { type: 'string', default: 'xiaohongshu' }, 'no-images': { type: 'boolean' }, suggest: { type: 'boolean' },

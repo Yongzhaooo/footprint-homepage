@@ -284,11 +284,30 @@ function openPost(p, showEnglish = state.lang === 'en' && !!p.text_en) {
   btn.textContent = showEnglish ? t('post.original') : t('post.english');
   btn.onclick = () => openPost(p, !showEnglish);
   if (!d.open) {
-    $('#pd-gallery').replaceChildren(...(p.images || []).map((im, i) => h('img', { src: im.src, alt: `${title} — ${t('post.photo', { n: i + 1 })}`, loading: 'lazy', width: im.w, height: im.h })));
+    const images = p.images || [];
+    // The media pane takes the first photo's shape (clamped); style.css sizes the dialog from --ar.
+    const first = images[0];
+    d.style.setProperty('--ar', first ? String(Math.min(1.6, Math.max(0.6, first.w / first.h))) : '1');
+    d.classList.toggle('pd-noimg', !images.length);
+    d.classList.toggle('pd-single', images.length === 1);
+    $('#pd-gallery').replaceChildren(...images.map((im, i) => h('img', { src: im.src, alt: `${title} — ${t('post.photo', { n: i + 1 })}`, loading: i ? 'lazy' : 'eager', width: im.w, height: im.h })));
     d.showModal();
     $('#pd-gallery').scrollLeft = 0;
+    $('.pd-body').scrollTop = 0;
+    d.scrollTop = 0;
+    syncGallery();
   }
 }
+
+// Gallery position: counter and arrow state follow the scroll, whether it came from a swipe or a button.
+function syncGallery() {
+  const g = $('#pd-gallery'), n = g.children.length;
+  const i = g.clientWidth ? Math.round(g.scrollLeft / g.clientWidth) : 0;
+  $('#pd-count').textContent = n > 1 ? `${i + 1} / ${n}` : '';
+  $('#pd-prev').disabled = i <= 0;
+  $('#pd-next').disabled = i >= n - 1;
+}
+const stepGallery = (dir) => { const g = $('#pd-gallery'); g.scrollBy({ left: dir * g.clientWidth, behavior: 'smooth' }); };
 
 /* ---------------- Footprint map ---------------- */
 const presetBox = (id) => {
@@ -425,6 +444,12 @@ async function boot() {
   $('#lang-toggle').addEventListener('click', () => setLang(state.lang === 'zh' ? 'en' : 'zh'));
   // A click on the backdrop lands on the <dialog> itself outside its box: close the post.
   // (Keyboard-activated clicks report 0,0 but target an inner control, so they never match.)
+  $('#pd-gallery').addEventListener('scroll', syncGallery, { passive: true });
+  $('#pd-prev').addEventListener('click', () => stepGallery(-1));
+  $('#pd-next').addEventListener('click', () => stepGallery(1));
+  $('#post-dialog').addEventListener('keydown', (e) => {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('.pd-body')) { e.preventDefault(); stepGallery(e.key === 'ArrowLeft' ? -1 : 1); }
+  });
   $('#post-dialog').addEventListener('click', (e) => {
     const d = e.currentTarget, r = d.getBoundingClientRect();
     if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
