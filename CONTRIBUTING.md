@@ -80,4 +80,4 @@ Agent-written contributions are welcome under the same rules as any other.
 
 If you find a way the page or a tool could leak private data (login cookies, exact
 locations, private repositories), do not open a public issue: use
-[GitHub's private vulnerability reporting](https://github.com/Yongzhaooo/footprint-homepage/security/advisories/new).
+[GitHub's private vulnerability reporting](https://github.com/Yongzhaooo/homepage-with-footprint-mascot/security/advisories/new).

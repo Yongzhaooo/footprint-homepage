@@ -2,7 +2,7 @@
   "description": "Ada Example — engineer in Lisbon. Work, open source, and notes from trips and kitchens.",
   "location": "LISBON, PORTUGAL · ENGLISH / PORTUGUESE",
   "tagline": "engineer, walker, home cook.",
-  "intro": "This is the example content of footprint-homepage. Replace it with your own: copy this directory, edit site.json, places.json and the posts, then build.",
+  "intro": "This is the example content of homepage-with-footprint-mascot. Replace it with your own: copy this directory, edit site.json, places.json and the posts, then build.",
   "github": "octocat",
   "featured_repos": ["linux"],
   "links": [

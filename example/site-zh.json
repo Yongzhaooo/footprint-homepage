@@ -1,7 +1,7 @@
 {
   "location": "葡萄牙 里斯本 · 英语 / 葡萄牙语",
   "tagline": "工程师，徒步爱好者，家常厨子。",
-  "intro": "这是 footprint-homepage 自带的示例内容。换成你自己的：复制这个目录，改 site.json、places.json 和帖子，然后构建。",
+  "intro": "这是 homepage-with-footprint-mascot 自带的示例内容。换成你自己的：复制这个目录，改 site.json、places.json 和帖子，然后构建。",
   "experience.0.title": "软件工程师 · 示例公司",
   "experience.0.detail": "做工具 · 2024 年起",
   "experience.1.title": "计算机科学硕士",

@@ -10,7 +10,7 @@ import { parseArgs } from 'node:util';
 
 const { values: opt } = parseArgs({ options: { account: { type: 'string' }, out: { type: 'string' } } });
 if (!opt.account || !opt.out) { console.error('usage: sync-github-prs.mjs --account USER --out data.json'); process.exit(2); }
-const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'footprint-homepage-sync', 'X-GitHub-Api-Version': '2022-11-28' };
+const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'homepage-with-footprint-mascot-sync', 'X-GitHub-Api-Version': '2022-11-28' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 const api = async (p) => {
   const res = await fetch(`https://api.github.com${p}`, { headers });

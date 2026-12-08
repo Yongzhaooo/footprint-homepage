@@ -1,4 +1,4 @@
-# footprint-homepage
+# homepage-with-footprint-mascot
 
 A personal homepage you build from plain JSON: a pixel **footprint map** of the cities you have
 been to, a **work zone** (timeline, cards, your GitHub pull requests) and **life zones** fed by
@@ -10,6 +10,31 @@ zone, but the engine ships without one. Draw your own with `site/pixel.js`; the 
 a placeholder, so that your homepage does not look like everyone else's.
 
 [中文说明](#中文说明)
+
+## Screenshots
+
+**A real homepage built with it:** [homepage.cangming.fyi](https://homepage.cangming.fyi), the
+author's own, with a pixel sandpiper drawn for that site only. Its life zones are fed by
+Xiaohongshu (RedNote) posts.
+
+| Home: guide and footprint map | Work: upstream pull requests |
+|---|---|
+| ![Home page with a pixel sandpiper guide and the footprint map](docs/screenshots/live-home.jpg) | ![Work zone listing merged pull requests grouped by repository](docs/screenshots/live-work.jpg) |
+| **Life zone: Xiaohongshu posts** | **A post: photos beside the text** |
+| ![Travel zone with city filters and a grid of posts](docs/screenshots/live-feed.jpg) | ![An open coffee post with a photo carousel and the note text](docs/screenshots/live-post.jpg) |
+
+<p>
+  <img src="docs/screenshots/live-phone-feed.jpg" width="260" alt="Phone: two-column post feed">
+  <img src="docs/screenshots/live-phone-post.jpg" width="260" alt="Phone: a post opened as a bottom sheet">
+</p>
+
+**The bundled example** (`npm run build`), a fictional person with a placeholder blob mascot —
+replace both with your own:
+
+<p>
+  <img src="docs/screenshots/example-home.jpg" width="560" alt="Example home page with a blob mascot and a map of six cities">
+  <img src="docs/screenshots/example-phone.jpg" width="200" alt="Example life zone on a phone">
+</p>
 
 ## What you get
 
@@ -146,7 +171,7 @@ Any other producer works if it writes this shape (the page reads nothing else, e
 Copyright © 2026 Chen Yongzhao (陈永钊). This program was designed and written by Chen Yongzhao
 together with Claude, Anthropic's AI model.
 
-footprint-homepage is free software: you can redistribute it and/or modify it under the terms of
+homepage-with-footprint-mascot is free software: you can redistribute it and/or modify it under the terms of
 the GNU General Public License as published by the Free Software Foundation, either version 3 of
 the License, or (at your option) any later version. It is distributed in the hope that it will be
 useful, but WITHOUT ANY WARRANTY. See [LICENSE](LICENSE).
@@ -162,6 +187,8 @@ Bundled third-party material keeps its own licence:
 ## 中文说明
 
 一个用 JSON 内容生成的个人主页：像素风的**足迹地图**、**工作区**（经历、项目卡片、GitHub PR）和由社交平台帖子组成的**生活区**，中英双语。只有静态文件，不依赖框架，能在只允许本站资源的严格 CSP 下运行。
+
+效果图见上方 [Screenshots](#screenshots)：作者自己的主页 [homepage.cangming.fyi](https://homepage.cangming.fyi)（含小红书帖子流和帖子弹窗）和自带示例。
 
 **吉祥物请自己画。** 页面留了一个随分区换装的向导角色位置，但引擎不带角色。用 `site/pixel.js` 画你自己的；示例里的像素团子只是占位，免得每个人的主页都长得一样。
 
