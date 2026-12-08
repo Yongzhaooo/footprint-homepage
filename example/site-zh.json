@@ -1,0 +1,15 @@
+{
+  "location": "葡萄牙 里斯本 · 英语 / 葡萄牙语",
+  "tagline": "工程师，徒步爱好者，家常厨子。",
+  "intro": "这是 footprint-homepage 自带的示例内容。换成你自己的：复制这个目录，改 site.json、places.json 和帖子，然后构建。",
+  "experience.0.title": "软件工程师 · 示例公司",
+  "experience.0.detail": "做工具 · 2024 年起",
+  "experience.1.title": "计算机科学硕士",
+  "experience.1.detail": "示例大学 · 2022–2024",
+  "previous_team.summary": "简单写写上一个组做了什么。",
+  "previous_team.items.0.kicker": "工具",
+  "previous_team.items.0.title": "一张介绍项目的卡片",
+  "previous_team.items.0.text": "用一两句话说清问题和带来的变化。",
+  "projects.demo.name": "示例项目",
+  "projects.demo.summary": "项目可以附上源码链接。"
+}

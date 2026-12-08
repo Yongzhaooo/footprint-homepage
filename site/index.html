@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3efe4">
+  <title>{{title}}</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=__V__">
+  <link rel="stylesheet" href="style.css?v=__V__">
+  <!--custom-css-->
+  <script type="module" src="app.js?v=__V__"></script>
+</head>
+<body data-route="home">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#"><span class="wm-mascot" id="wm-mascot" aria-hidden="true"></span><span data-i18n="name">{{name}}</span></a>
+  <nav aria-label="Main">
+    <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+    <a href="#life" data-nav="life" data-i18n="nav.life">Life</a>
+    <a href="#map" data-nav="map" data-i18n="nav.map">Map</a>
+    <button type="button" class="lang" id="lang-toggle" data-i18n="lang.switch" data-i18n-label="lang.label">中文</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- The guide: a speech bubble and an optional mascot (guide.js) that changes with the route -->
+  <section class="shore" aria-labelledby="guide-line">
+    <div class="shore-inner">
+      <div class="guide">
+        <div class="bubble" role="status" aria-live="polite">
+          <p class="bubble-kicker" id="guide-kicker"></p>
+          <p class="bubble-line" id="guide-line"></p>
+          <div class="choices" id="guide-choices"></div>
+        </div>
+        <div class="guide-stage" id="guide-stage" hidden></div>
+      </div>
+      <div class="intro" id="intro"></div>
+    </div>
+    <div class="waterline" aria-hidden="true"></div>
+  </section>
+
+  <!-- Home: footprint map + doors -->
+  <section class="view" data-view="home">
+    <section class="block" id="map" aria-labelledby="map-title">
+      <div class="block-head">
+        <h2 id="map-title" data-i18n="map.title">Footprints</h2>
+        <p id="map-sub" data-i18n="map.sub"></p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-tools" id="map-tools" role="toolbar" aria-label="Map view"></div>
+        <div class="map-canvas" id="map-canvas">
+          <canvas id="map-cv" aria-hidden="true"></canvas>
+          <div class="pins" id="pins"></div>
+        </div>
+        <aside class="city-panel" id="city-panel" aria-live="polite">
+          <p class="muted" id="map-counts"></p>
+          <p class="hint" data-i18n="map.hint"></p>
+        </aside>
+      </div>
+    </section>
+    <nav class="doors block" id="doors" aria-label="Zones"></nav>
+  </section>
+
+  <!-- Work zone: every block hides itself when site.json has nothing for it -->
+  <section class="view" data-view="work" hidden>
+    <section class="block" aria-labelledby="now-title">
+      <div class="block-head"><h2 id="now-title" data-i18n="work.now"></h2><p data-i18n="work.now.sub"></p></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+    <section class="block" aria-labelledby="prev-title">
+      <div class="block-head"><h2 id="prev-title" data-i18n="work.prev"></h2><p id="prev-sub"></p></div>
+      <div class="cards" id="prev-team"></div>
+    </section>
+    <section class="block" aria-labelledby="pr-title">
+      <div class="block-head" id="hl-head"><h2 data-i18n="work.hl"></h2><p data-i18n="work.hl.sub"></p></div>
+      <div class="highlights" id="highlights"></div>
+      <div class="block-head"><h2 id="pr-title" data-i18n="work.pr"></h2><p data-i18n="work.pr.sub"></p></div>
+      <dl class="stats" id="pr-stats"></dl>
+      <div class="pr-groups" id="pr-groups"></div>
+      <p class="fine" id="pr-note"></p>
+    </section>
+    <section class="block" aria-labelledby="proj-title">
+      <div class="block-head"><h2 id="proj-title" data-i18n="work.proj"></h2><p data-i18n="work.proj.sub"></p></div>
+      <div class="cards" id="projects"></div>
+    </section>
+  </section>
+
+  <!-- Life zones, one per entry in site.json "zones" -->
+  <section class="view" data-view="life" hidden>
+    <div class="zone-tabs" id="zone-tabs" role="tablist" aria-label="Life zones"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by place"></div>
+    <div class="posts" id="posts"></div>
+    <p class="fine" id="life-source"></p>
+  </section>
+</main>
+
+<dialog class="post-dialog" id="post-dialog" aria-labelledby="pd-title">
+  <form method="dialog"><button class="pd-close" aria-label="Close">×</button></form>
+  <div class="pd-gallery" id="pd-gallery"></div>
+  <div class="pd-body">
+    <p class="pd-meta" id="pd-meta"></p>
+    <h3 id="pd-title"></h3>
+    <div class="pd-text" id="pd-text"></div>
+    <p class="pd-actions"><button type="button" class="chip" id="pd-lang"></button> <a class="pd-link" id="pd-link" rel="noopener"></a></p>
+  </div>
+</dialog>
+
+<footer class="footer">
+  <span id="foot-mascot" aria-hidden="true"></span>
+  <p><span data-i18n="foot"></span><span id="footer-links"></span></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Repository check: unit assertions plus a full build of the example content.
+// Usage: npm test
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { cleanXhs } from './lib/sources.mjs';
+
+const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+assert.equal(cleanXhs('a[完啦R]b'), 'ab', 'sticker codes are removed');
+assert.equal(cleanXhs('x #里斯本[话题]# #咖啡[话题]#'), 'x', 'topic tags are removed');
+assert.equal(cleanXhs('a  \n\n\n\nb'), 'a\n\nb', 'blank runs collapse');
+
+const out = path.join(ROOT, '.cache/check-dist');
+execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), '--content', path.join(ROOT, 'example'), '--out', out], { stdio: 'inherit' });
+for (const f of ['index.html', 'app.js', 'guide.js', 'pixel.js', 'data/site.json', 'data/posts.json', 'data/places.json', 'data/map.json', 'data.json']) {
+  assert.ok(fs.existsSync(path.join(out, f)), `${f} is built`);
+}
+const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+assert.ok(!/__V__|\{\{\w+\}\}|<!--custom-css-->/.test(index), 'index.html has no unfilled tokens');
+assert.match(index, /<title>Ada Example · Homepage<\/title>/);
+for (const f of ['app.js', 'guide.js']) assert.ok(!fs.readFileSync(path.join(out, f), 'utf8').includes('__V__'), `${f} is versioned`);
+const posts = JSON.parse(fs.readFileSync(path.join(out, 'data/posts.json'), 'utf8')).posts;
+for (const p of posts) for (const im of p.images) assert.ok(fs.existsSync(path.join(out, im.src)), `${im.src} exists`);
+
+// The build refuses posts that point at an unknown zone.
+const bad = path.join(ROOT, '.cache/check-bad');
+fs.rmSync(bad, { recursive: true, force: true });
+fs.cpSync(path.join(ROOT, 'example'), bad, { recursive: true });
+const p = JSON.parse(fs.readFileSync(path.join(bad, 'posts.json'), 'utf8'));
+p.posts[0].zone = 'nowhere';
+fs.writeFileSync(path.join(bad, 'posts.json'), JSON.stringify(p));
+assert.throws(() => execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), '--content', bad, '--out', path.join(ROOT, '.cache/check-bad-dist')], { stdio: 'pipe' }));
+console.log('check passed');

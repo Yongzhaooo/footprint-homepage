@@ -1,0 +1,56 @@
+{
+  "description": "Ada Example — engineer in Lisbon. Work, open source, and notes from trips and kitchens.",
+  "location": "LISBON, PORTUGAL · ENGLISH / PORTUGUESE",
+  "tagline": "engineer, walker, home cook.",
+  "intro": "This is the example content of footprint-homepage. Replace it with your own: copy this directory, edit site.json, places.json and the posts, then build.",
+  "github": "octocat",
+  "featured_repos": ["linux"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/octocat" }
+  ],
+  "posts_profile": { "label": "an example account", "url": "https://example.com/" },
+  "zones": [
+    { "id": "travel", "color": "#e07a5f" },
+    { "id": "food", "color": "#8a5a3b" }
+  ],
+  "map": {
+    "bounds": { "west": -12, "east": 145, "south": 20, "north": 62, "step": 0.5 },
+    "presets": [
+      { "id": "iberia", "w": -9.8, "e": 0.5, "s": 35.5, "n": 43.5 },
+      { "id": "east-asia", "w": 100, "e": 142, "s": 22, "n": 45 }
+    ]
+  },
+  "experience": [
+    { "title": "Software Engineer · Example Ltd.", "detail": "Build tools · since 2024" },
+    { "title": "MSc, Computer Science", "detail": "Example University · 2022–2024" }
+  ],
+  "previous_team": {
+    "summary": "A short write-up of what your previous team built.",
+    "items": [
+      { "kicker": "TOOLING", "title": "A card about one project", "text": "One or two sentences on the problem and what changed." }
+    ]
+  },
+  "projects": [
+    { "id": "demo", "name": "Example project", "category": "Web", "stage": "Public", "summary": "Projects can link to their source.", "links": [{ "label": "Repository", "url": "https://github.com/octocat/Hello-World" }] }
+  ],
+  "strings": {
+    "en": {
+      "name": "Ada Example", "title": "Ada Example · Homepage",
+      "zone.travel": "Travel", "door.travel": "Small towns and long walks.",
+      "zone.food": "Food", "door.food": "Markets, bakeries and things I cooked.",
+      "guide.travel.k": "TRAVEL", "guide.travel": "Pack light — here are the trips.",
+      "guide.food.k": "FOOD", "guide.food": "Hungry? Markets, bakeries and home cooking.",
+      "map.preset.iberia": "Iberia", "map.preset.east-asia": "East Asia",
+      "role.home": "Home since 2024", "foot": "Built by hand in Lisbon"
+    },
+    "zh": {
+      "name": "示例艾达", "title": "示例艾达 · 主页",
+      "zone.travel": "旅行", "door.travel": "小镇和长距离徒步。",
+      "zone.food": "美食", "door.food": "菜市场、面包店和自己做的菜。",
+      "guide.travel.k": "旅行", "guide.travel": "轻装出发，这里是旅行记录。",
+      "guide.food.k": "美食", "guide.food": "饿了吗？菜市场、面包店和家常菜。",
+      "map.preset.iberia": "伊比利亚", "map.preset.east-asia": "东亚",
+      "role.home": "2024 年起常住", "foot": "在里斯本手工搭建"
+    }
+  }
+}

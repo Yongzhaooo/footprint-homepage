@@ -1,0 +1,20 @@
+# One-shot: photo GPS -> city-level summary. See README.md.
+services:
+  photo-geo:
+    build: .
+    image: local/photo-geo:1
+    container_name: photo-geo
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${PHOTOS_DIR:?set PHOTOS_DIR to your photo library}:/photos:ro
+      - ./out:/out
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "2"

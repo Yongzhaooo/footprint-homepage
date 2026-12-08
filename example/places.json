@@ -1,0 +1,17 @@
+{
+  "countries": [
+    { "id": "620", "name": "Portugal", "local": "葡萄牙" },
+    { "id": "724", "name": "Spain", "local": "西班牙" },
+    { "id": "276", "name": "Germany", "local": "德国" },
+    { "id": "392", "name": "Japan", "local": "日本" },
+    { "id": "156", "name": "China", "local": "中国" }
+  ],
+  "cities": [
+    { "id": "lisbon", "name": "Lisbon", "local": "里斯本", "country": "Portugal", "lat": 38.72, "lon": -9.14, "role": "home" },
+    { "id": "porto", "name": "Porto", "local": "波尔图", "country": "Portugal", "lat": 41.15, "lon": -8.61 },
+    { "id": "seville", "name": "Seville", "local": "塞维利亚", "country": "Spain", "lat": 37.39, "lon": -5.98 },
+    { "id": "berlin", "name": "Berlin", "local": "柏林", "country": "Germany", "lat": 52.52, "lon": 13.40 },
+    { "id": "kyoto", "name": "Kyoto", "local": "京都", "country": "Japan", "lat": 35.01, "lon": 135.77 },
+    { "id": "chengdu", "name": "Chengdu", "local": "成都", "country": "China", "lat": 30.66, "lon": 104.07 }
+  ]
+}

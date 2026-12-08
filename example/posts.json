@@ -1,0 +1,120 @@
+{
+ "generated_at": "2026-12-08T00:00:00Z",
+ "posts": [
+  {
+   "id": "ex-porto",
+   "source": "web",
+   "lang": "zh-CN",
+   "zone": "travel",
+   "city": "porto",
+   "url": "https://example.com/",
+   "title": "波尔图走路一日",
+   "time": 1777716000000,
+   "likes": 3,
+   "excerpt": "沿着杜罗河走了一整天。\n帖子支持多段文字，原文和英文译文可以切换。",
+   "text": "沿着杜罗河走了一整天。\n帖子支持多段文字，原文和英文译文可以切换。",
+   "images": [
+    {
+     "src": "media/example/porto.svg",
+     "w": 630,
+     "h": 840
+    }
+   ],
+   "title_en": "A day of walking in Porto",
+   "text_en": "Walked along the Douro all day.\nPosts keep several paragraphs, and readers can switch between the original and the English translation.",
+   "excerpt_en": "Walked along the Douro all day.\nPosts keep several paragraphs, and readers can switch between the original and the English translation."
+  },
+  {
+   "id": "ex-seville",
+   "source": "web",
+   "lang": "zh-CN",
+   "zone": "food",
+   "city": "seville",
+   "url": "https://example.com/",
+   "title": "塞维利亚的早餐",
+   "time": 1773486000000,
+   "likes": 3,
+   "excerpt": "番茄面包配咖啡。示例帖子的图片是本地 SVG 占位图。",
+   "text": "番茄面包配咖啡。示例帖子的图片是本地 SVG 占位图。",
+   "images": [
+    {
+     "src": "media/example/seville.svg",
+     "w": 840,
+     "h": 630
+    }
+   ],
+   "title_en": "Breakfast in Seville",
+   "text_en": "Tomato toast and coffee. Example posts use local SVG placeholders as images.",
+   "excerpt_en": "Tomato toast and coffee. Example posts use local SVG placeholders as images."
+  },
+  {
+   "id": "ex-kyoto",
+   "source": "web",
+   "lang": "zh-CN",
+   "zone": "travel",
+   "city": "kyoto",
+   "url": "https://example.com/",
+   "title": "京都的秋天",
+   "time": 1763636400000,
+   "likes": 3,
+   "excerpt": "在手机上，帖子会排成两列信息流。",
+   "text": "在手机上，帖子会排成两列信息流。",
+   "images": [
+    {
+     "src": "media/example/kyoto.svg",
+     "w": 630,
+     "h": 840
+    }
+   ],
+   "title_en": "Autumn in Kyoto",
+   "text_en": "On phones the posts form a two-column feed.",
+   "excerpt_en": "On phones the posts form a two-column feed."
+  },
+  {
+   "id": "ex-chengdu",
+   "source": "web",
+   "lang": "zh-CN",
+   "zone": "food",
+   "city": "chengdu",
+   "url": "https://example.com/",
+   "title": "成都吃面",
+   "time": 1757325600000,
+   "likes": 3,
+   "excerpt": "点开帖子后，点弹窗外面就能关掉。",
+   "text": "点开帖子后，点弹窗外面就能关掉。",
+   "images": [
+    {
+     "src": "media/example/chengdu.svg",
+     "w": 840,
+     "h": 840
+    }
+   ],
+   "title_en": "Noodles in Chengdu",
+   "text_en": "Open a post, then click outside it to close.",
+   "excerpt_en": "Open a post, then click outside it to close."
+  },
+  {
+   "id": "ex-berlin",
+   "source": "web",
+   "lang": "zh-CN",
+   "zone": "travel",
+   "city": "berlin",
+   "url": "https://example.com/",
+   "title": "柏林周末",
+   "time": 1748772000000,
+   "likes": 3,
+   "excerpt": "每个城市图钉都能列出在那里发过的帖子。",
+   "text": "每个城市图钉都能列出在那里发过的帖子。",
+   "images": [
+    {
+     "src": "media/example/berlin.svg",
+     "w": 630,
+     "h": 840
+    }
+   ],
+   "title_en": "A weekend in Berlin",
+   "text_en": "Each city pin lists the posts written there.",
+   "excerpt_en": "Each city pin lists the posts written there."
+  }
+ ]
+}

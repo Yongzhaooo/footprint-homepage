@@ -1,0 +1,22 @@
+{
+  "name": "footprint-homepage",
+  "version": "0.1.0",
+  "description": "A bilingual personal homepage with a pixel footprint map, a work zone and social-media post feeds. Bring your own mascot.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server -d dist 8765",
+    "map": "node scripts/build-map.mjs",
+    "posts": "node scripts/build-posts.mjs",
+    "photo-places": "node scripts/photo-places.mjs",
+    "sync-prs": "node scripts/sync-github-prs.mjs",
+    "xhs:export": "node scripts/xhs-export.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.2"
+  }
+}
