@@ -119,7 +119,11 @@ node scripts/build-posts.mjs --notes .cache/xhs/notes.json --content <dir> --sug
 - Only curated notes are published: list them in `<dir>/posts/curation.json` as
   `{ "<note id>": { "zone": "travel", "city": "lisbon" } }` (`--suggest` lists the rest with a
   city guess). Translations go in `<dir>/posts/translations-en.json`, keyed by note id, so a
-  re-export never overwrites them.
+  re-export never overwrites them. `<dir>/posts/fixes.json` (`{ "lund": "Lund" }`, optional)
+  corrects spelling of names in every post text at build time, whole words only.
+- Post text gets a light layout in the dialog: blank lines split paragraphs, and short numbered
+  lines become headings, `•`/`-` lines lists, `----` rules, `地址：`-style labels bold, and photo
+  references such as `P2-4` buttons that jump to that photo (`site/post-text.js`).
 - Images are downloaded once and resized to 840 px (macOS `sips`, or ImageMagick elsewhere),
   because source CDN links expire and a strict CSP blocks them anyway.
 - Another platform needs an exporter that writes the same `notes.json` shape and an entry in
@@ -194,7 +198,7 @@ Bundled third-party material keeps its own licence:
 
 - **快速开始**：`npm install`、`npm run build`、`npm run serve`。把 `example/` 复制出去改成你的内容（建议放进私有仓库），再用 `node scripts/build.mjs --content <你的目录>` 构建。
 - **内容目录**：引擎代码不因人而异，个人的东西全在一个内容目录里，构建只发布上表列出的文件。界面文字可以在 `site.json` 的 `strings.en / strings.zh` 里覆盖。
-- **小红书帖子**：`xhs-export.mjs` 用一次扫码登录的浏览器导出你自己的笔记；`build-posts.mjs` 只发布在 `posts/curation.json` 里挑选过的笔记，图片下载到本地并缩小，英文译文按笔记 id 单独存放。登录配置里有 cookie，不要提交进 git。
+- **小红书帖子**：`xhs-export.mjs` 用一次扫码登录的浏览器导出你自己的笔记；`build-posts.mjs` 只发布在 `posts/curation.json` 里挑选过的笔记，`posts/fixes.json` 可统一改正专有名词拼写，图片下载到本地并缩小，英文译文按笔记 id 单独存放。登录配置里有 cookie，不要提交进 git。
 - **地图**：国界用 Natural Earth 的中国视角版（台湾、藏南、南海诸岛属于中国，港澳按中国着色）。`tools/photo-geo` 可以从照片 GPS 里找新的城市，只输出城市级汇总，不暴露精确位置。
 - **GitHub PR**：在服务器上定时运行 `sync-github-prs.mjs`，只用匿名请求，私有仓库的 PR 不会出现。
 

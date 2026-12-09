@@ -176,7 +176,17 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .pd-body .pd-meta { padding-right: 36px; }
 .pd-body h3 { font-size: 21px; line-height: 1.4; margin: 8px 0 14px; }
 .pd-text { font-size: 15.5px; line-height: 1.8; overflow-wrap: anywhere; }
-.pd-text p { margin: 0 0 .7em; }
+.pd-text p { margin: 0 0 .9em; }
+.pd-text h4 { font-size: 1.05em; margin: 1.4em 0 .3em; }
+.pd-text h4:first-child { margin-top: 0; }
+.pd-text ul { margin: 0 0 .9em; padding-left: 1.2em; }
+.pd-text li { margin: .2em 0; }
+.pd-text li::marker { color: var(--ink-2); }
+.pd-text hr { border: 0; border-top: 1px dashed var(--sand-2); margin: 1.4em 0; }
+.pd-key { font-weight: 600; }
+.pd-ref { display: block; width: fit-content; margin: 0 0 .5em; padding: 1px 8px; border: 1px solid var(--sand-2); border-radius: 999px; background: none; font: inherit; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+button.pd-ref { cursor: pointer; }
+button.pd-ref:hover { background: var(--sand-2); }
 .pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: auto 0 0; padding-top: 14px; border-top: 2px dashed var(--sand-2); }
 .pd-link { font: 700 14px var(--mono); }
 
