@@ -10,6 +10,7 @@
 // Curation (only curated notes are published), in <content>/posts/:
 //   curation.json         { "<id>": { "zone": "<zone id>", "city": "<place id>" } or { "skip": true } }
 //   translations-en.json  { "<id>": { "title": "...", "text": "..." } }   (optional)
+//   fixes.json            { "lund": "Lund" }   whole-word, case-sensitive spelling fixes for all post text (optional)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +33,11 @@ const readJSON = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync
 const notes = Object.entries(readJSON(path.resolve(opt.notes))).map(([id, n]) => ({ id, ...n }));
 const curation = readJSON(path.join(content, 'posts/curation.json'), {});
 const english = readJSON(path.join(content, 'posts/translations-en.json'), {});
+const fixes = Object.entries(readJSON(path.join(content, 'posts/fixes.json'), {}))
+  .map(([from, to]) => [new RegExp(`(?<![\\p{Script=Latin}\\d./@#-])${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{Script=Latin}\\d/-])`, 'gu'), to]);
+// Latin letters and URL characters around a word block a fix ("lund" stays inside "Lundby" or a link);
+// CJK text next to it does not, so "于lund办公室" is fixed.
+const fix = (t) => (t == null ? t : fixes.reduce((s, [re, to]) => s.replace(re, to), t));
 const places = readJSON(path.join(content, 'places.json'), { cities: [] });
 const MAX_IMAGES = 6, LONG_SIDE = 840;
 const mediaDir = path.join(content, 'media', opt.source);
@@ -73,13 +79,13 @@ for (const n of notes.sort((a, b) => b.time - a.time)) {
     const img = opt['no-images'] ? { src: `media/${opt.source}/${name}.jpg`, w: im.w, h: im.h } : await image(im.url, name, im);
     if (img) images.push(img);
   }
-  const text = src.clean(n.desc);
+  const text = fix(src.clean(n.desc));
   const en = english[n.id];
   if (!en) console.log(`no English translation: ${n.id} ${n.title}`);
   posts.push({
     id: n.id, source: opt.source, lang: src.lang, zone: c.zone, city: c.city, url: src.url(n.id),
-    title: src.clean(n.title) || text.slice(0, 24), time: n.time, likes: n.likes, excerpt: excerpt(text, 120), text, images,
-    title_en: en?.title, text_en: en?.text, excerpt_en: en ? excerpt(en.text, 200) : undefined,
+    title: fix(src.clean(n.title)) || text.slice(0, 24), time: n.time, likes: n.likes, excerpt: excerpt(text, 120), text, images,
+    title_en: fix(en?.title), text_en: fix(en?.text), excerpt_en: en ? excerpt(fix(en.text), 200) : undefined,
   });
 }
 fs.writeFileSync(path.join(content, 'posts.json'), JSON.stringify({ generated_at: new Date().toISOString(), posts }, null, 1));

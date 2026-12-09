@@ -34,3 +34,16 @@ p.posts[0].zone = 'nowhere';
 fs.writeFileSync(path.join(bad, 'posts.json'), JSON.stringify(p));
 assert.throws(() => execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), '--content', bad, '--out', path.join(ROOT, '.cache/check-bad-dist')], { stdio: 'pipe' }));
 console.log('check passed');
+
+// Post text layout: headings, photo refs, bullets with labels, rules and joined lines.
+const { postBlocks } = await import('../site/post-text.js');
+assert.deepEqual(postBlocks('1. Café Uno\nP2-4\n• 地址：Main St 1\n• Order: espresso\n\n----\nline a\nline b\nsee https://x.y'), [
+  { type: 'h', text: '1. Café Uno' },
+  { type: 'ref', text: 'P2-4', n: 2 },
+  { type: 'ul', items: [{ key: '地址', text: 'Main St 1' }, { key: 'Order', text: 'espresso' }] },
+  { type: 'hr' },
+  { type: 'p', lines: [{ key: null, text: 'line a' }, { key: null, text: 'line b' }, { key: null, text: 'see https://x.y' }] },
+]);
+assert.equal(postBlocks('10:30 open').length, 1);
+assert.deepEqual(postBlocks('Café Dos\nP5').map((b) => b.type), ['h', 'ref']);
+assert.equal(postBlocks('10:30 open')[0].lines[0].key, null);

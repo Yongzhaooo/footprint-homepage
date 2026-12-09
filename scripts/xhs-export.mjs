@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Export one Xiaohongshu (RedNote) user's notes through a logged-in browser profile.
 // Usage: node xhs-export.mjs --user <profile id> [--out xhs-export] [--profile .cache/xhs-profile]
-//        [--channel chromium|chrome|msedge] [--max N] [--login-timeout 600]
+//        [--channel chromium|chrome|msedge] [--max N] [--login-timeout 600] [--headless]
+// Notes already in notes.json are not fetched again; their like counts are refreshed from the list.
+// Exit codes: 4 not logged in (run once without --headless and scan the QR code), 5 captcha suspected.
 // Run from a directory where `playwright` is installed (npm i -D playwright). Export only your own
 // account, or one whose owner agreed. The profile directory holds login cookies: keep it out of git.
 import fs from 'node:fs';
@@ -17,6 +19,7 @@ const { values: opt } = parseArgs({ options: {
   channel: { type: 'string', default: 'chromium' },
   max: { type: 'string' },
   'login-timeout': { type: 'string', default: '600' },
+  headless: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
 } });
 if (opt.help || !/^[0-9a-f]{24}$/.test(opt.user || '')) {
@@ -37,7 +40,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const PROFILE_URL = `https://www.xiaohongshu.com/user/profile/${opt.user}`;
 
 const ctx = await chromium.launchPersistentContext(path.resolve(opt.profile), {
-  headless: false, channel: opt.channel, viewport: { width: 1280, height: 900 }, locale: 'zh-CN',
+  headless: !!opt.headless, channel: opt.channel, viewport: { width: 1280, height: 900 }, locale: 'zh-CN',
 });
 const page = ctx.pages()[0] || (await ctx.newPage());
 const finish = async (code) => { await ctx.close().catch(() => {}); process.exit(code); };
@@ -83,6 +86,8 @@ log('notes in list:', all.length, 'hasMore:', list.hasMore);
 
 const detailPath = path.join(opt.out, 'notes.json');
 const details = fs.existsSync(detailPath) ? JSON.parse(fs.readFileSync(detailPath, 'utf8')) : {};
+for (const n of all) if (details[n.id] && n.likes != null) details[n.id].likes = n.likes;
+fs.writeFileSync(detailPath, JSON.stringify(details, null, 1));
 let misses = 0;
 for (const n of all) {
   if (details[n.id]) continue;

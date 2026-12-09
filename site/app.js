@@ -6,6 +6,7 @@
 // GitHub snapshot from scripts/sync-github-prs.mjs). The mascot comes from guide.js.
 import { STRINGS } from './i18n.js?v=__V__';
 import { guideSVG } from './guide.js?v=__V__';
+import { postBlocks } from './post-text.js?v=__V__';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -266,6 +267,19 @@ function postCard(p) {
       h('span', { class: 'post-ex', text: P(p, 'excerpt') })));
 }
 
+const textLine = (l) => [l.key && h('b', { class: 'pd-key', text: /[\u3000-\u9fff]/.test(l.key) ? `${l.key}：` : `${l.key}: ` }), l.text];
+function renderPostText(text, photos) {
+  return postBlocks(text).map((b) => {
+    if (b.type === 'hr') return h('hr');
+    if (b.type === 'h') return h('h4', { text: b.text });
+    if (b.type === 'ul') return h('ul', {}, b.items.map((l) => h('li', {}, textLine(l))));
+    if (b.type === 'ref') return b.n <= photos
+      ? h('button', { type: 'button', class: 'pd-ref', 'aria-label': t('post.photo', { n: b.n }), onclick: () => showPhoto(b.n - 1) }, b.text)
+      : h('p', { class: 'pd-ref', text: b.text });
+    return h('p', {}, b.lines.flatMap((l, i) => [i > 0 && h('br'), ...textLine(l)]));
+  });
+}
+
 // The dialog starts in the page language; the button flips between the original and the translation.
 function openPost(p, showEnglish = state.lang === 'en' && !!p.text_en) {
   const d = $('#post-dialog');
@@ -275,7 +289,7 @@ function openPost(p, showEnglish = state.lang === 'en' && !!p.text_en) {
   $('#pd-title').textContent = title;
   $('#pd-title').lang = showEnglish ? 'en' : original;
   $('#pd-text').lang = showEnglish ? 'en' : original;
-  $('#pd-text').replaceChildren(...(showEnglish ? p.text_en : p.text).split(/\n+/).filter(Boolean).map((x) => h('p', { text: x })));
+  $('#pd-text').replaceChildren(...renderPostText(showEnglish ? p.text_en : p.text, (p.images || []).length));
   const link = $('#pd-link');
   link.hidden = !p.url;
   if (p.url) { link.href = p.url; link.textContent = t('post.open', { source: t(`source.${p.source || 'web'}`) }); }
@@ -307,6 +321,7 @@ function syncGallery() {
   $('#pd-prev').disabled = i <= 0;
   $('#pd-next').disabled = i >= n - 1;
 }
+const showPhoto = (i) => { const g = $('#pd-gallery'); g.scrollTo({ left: i * g.clientWidth, behavior: 'smooth' }); $('#pd-media').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 const stepGallery = (dir) => { const g = $('#pd-gallery'); g.scrollBy({ left: dir * g.clientWidth, behavior: 'smooth' }); };
 
 /* ---------------- Footprint map ---------------- */
