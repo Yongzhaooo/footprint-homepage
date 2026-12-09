@@ -115,9 +115,7 @@ node scripts/build-posts.mjs --notes .cache/xhs/notes.json --content <dir> --sug
 
 - The export opens a real browser window: scan the login QR code with the app, and solve a
   slider check if one appears. It saves after every note, so rerunning resumes. Export only your
-  own account. The browser profile holds your login cookies — keep it out of git. Later runs
-  fetch only new notes and refresh like counts; `--headless` runs without a window once logged in
-  (exit code 4 means the login expired).
+  own account. The browser profile holds your login cookies — keep it out of git.
 - Only curated notes are published: list them in `<dir>/posts/curation.json` as
   `{ "<note id>": { "zone": "travel", "city": "lisbon" } }` (`--suggest` lists the rest with a
   city guess). Translations go in `<dir>/posts/translations-en.json`, keyed by note id, so a
